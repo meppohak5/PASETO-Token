@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.mayurpatil'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // The Montoya API is provided by Burp at runtime, so it is compileOnly and is
+    // NOT bundled into the extension jar. 2026.4 is current; bump as new releases land
+    // (latest is on the GitHub releases page).
+    compileOnly 'net.portswigger.burp.extensions:montoya-api:2026.4'
+}
+
+java {
+    // Burp supports extensions built with Java 21 or lower; PortSwigger recommends 21.
+    // Ed25519 (java.security "Ed25519") requires Java 15+, so 21 is comfortably ahead.
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.named('jar') {
+    // All cryptography uses the JDK's own providers, so there are no third-party
+    // runtime dependencies to shade in: a plain jar of our classes is the whole
+    // extension. This keeps the artifact tiny and dependency-clean.
+    archiveFileName = 'paseto-tokens.jar'
+    manifest {
+        attributes('Implementation-Title': 'PASETO Tokens',
+                   'Implementation-Version': project.version)
+    }
+}

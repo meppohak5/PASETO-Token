@@ -1,0 +1,13 @@
+Uuid: ba3c3521f38a44d08ced7af196a89192
+ExtensionType: 1
+Name: PASETO Tokens
+RepoName: paseto-tokens
+ScreenVersion: 1.0.0
+SerialVersion: 1
+MinPlatformVersion: 15
+ProOnly: False
+Author: Mayur Patil
+ShortDescription: Enables Burp to decode, verify and manipulate PASETO (Platform-Agnostic Security Tokens).
+EntryPoint: build/libs/paseto-tokens.jar
+BuildCommand: ./gradlew jar
+SupportedProducts: Pro, Community

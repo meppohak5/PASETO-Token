@@ -1,0 +1,34 @@
+<p><b>PASETO Tokens</b> lets you decode and manipulate Platform-Agnostic Security
+Tokens (PASETO) on the fly, check their validity, and re-sign edited tokens. It is
+the PASETO counterpart to the JSON Web Tokens (JWT4B) extension.</p>
+
+<h2>Features</h2>
+
+<ul>
+  <li>Automatic recognition of PASETO in the Authorization header, cookies and message bodies</li>
+  <li>Inline decoding of version, purpose, claims, footer and signature</li>
+  <li>Signature verification for <code class="InlineCode">public</code> tokens across v1&ndash;v4
+      (RSASSA-PSS, Ed25519 and ECDSA-P384)</li>
+  <li>Re-signing of edited claims and footers with your own key</li>
+  <li>Structural decoding of <code class="InlineCode">local</code> (encrypted) tokens
+      (nonce and ciphertext shown; decryption requires the symmetric key)</li>
+  <li>Footer-stripping attack helper to test whether a server enforces footer binding</li>
+  <li>Right-click "Decode PASETO" to dump a token's structure to the output log</li>
+</ul>
+
+<h2>Security model tested</h2>
+
+<p>PASETO removes the JWT footguns (no <code class="InlineCode">alg</code> confusion,
+no <code class="InlineCode">alg:none</code>), so the interesting test surface is key
+handling, footer trust, implicit-assertion binding, and version/purpose confusion.
+This extension is built to exercise exactly those areas.</p>
+
+<h2>Dependencies</h2>
+
+<p>All cryptography uses the Java platform's own providers, so the extension bundles no
+third-party libraries and works fully offline. Ed25519 support requires Java 15 or later.</p>
+
+<h2>Cryptographic correctness</h2>
+
+<p>The verification and signing logic is validated against the official PASETO test
+vectors for versions 1 through 4.</p>

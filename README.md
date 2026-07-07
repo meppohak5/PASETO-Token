@@ -77,19 +77,6 @@ purpose, nonce, ciphertext+tag) pending encryption support.
 
 ---
 
-## Submitting to the BApp Store
-
-1. Push this repository to GitHub (it already contains the Gradle wrapper, source,
-   `LICENSE`, and CI that builds the jar on every push).
-2. Confirm `./gradlew jar` produces `build/libs/paseto-tokens.jar`.
-3. Follow PortSwigger's submission process at
-   <https://portswigger.net/burp/documentation/desktop/extensions/creating> and
-   submit the repository. `BappManifest.bmf` (in `bapp/`) provides the store
-   metadata; PortSwigger assigns the UUID and signs the packaged `.bapp` on
-   acceptance.
-
----
-
 ## Build
 
 ```bash

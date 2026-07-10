@@ -2,8 +2,7 @@
 
 A Burp Suite extension for decoding and manipulating **PASETO**
 (Platform-Agnostic Security Tokens), the modern, misuse-resistant alternative to
-JWT. It is the PASETO counterpart to the well-known *JSON Web Tokens (JWT4B)*
-extension: it recognises tokens automatically, decodes them inline in the HTTP
+JWT. It recognises tokens automatically, decodes them inline in the HTTP
 editors, and — for `public` (signed) tokens — verifies signatures and re-signs
 edited claims.
 
